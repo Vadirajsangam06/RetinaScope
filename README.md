@@ -1,6 +1,6 @@
 # RetinaScope
 
-Research project: do diabetic retinopathy (DR) models wrongly flag myopia-associated retinal images, and does adding myopia-related training images reduce this?
+Mini  project: do diabetic retinopathy (DR) models wrongly flag myopia-associated retinal images, and does adding myopia-related training images reduce this?
 
 **Research prototype. Not a medical device.**
 
