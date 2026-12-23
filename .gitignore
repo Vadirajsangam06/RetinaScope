@@ -1,0 +1,45 @@
+# Model weights, caches, and local environments
+*.pt
+*.pth
+*.pkl
+*.npy
+*.npz
+*.zip
+*.bak
+*.pyc
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+*.log
+cache_512/
+models/
+models_aug*/
+demo_images/
+demo_upload/
+demo_key_PRIVATE.txt
+
+# Dataset files and retinal images
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.csv
+*.xlsx
+full_df.csv/
+A. Segmentation/
+B. Disease Grading/
+C. Localization/
+ODIR-5K/
+Training_Set/
+train_images/
+notebooks/retinascope_v2/static/demo/
+notebooks/02_train_images_provenance.ipynb
+notebooks/01_Dataset_Inspection.ipynb
+notebooks/02_ODIR_Image_Preprocessing.ipynb
+notebooks/06_demo_images.ipynb
+
+# OneDrive metadata and temporary files
+desktop.ini
+~$*

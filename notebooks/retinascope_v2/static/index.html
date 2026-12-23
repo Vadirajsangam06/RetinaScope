@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetinaScope | Diabetic retinopathy research prototype</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/bg3d.css">
+<link rel="stylesheet" href="/static/welcome.css">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#welcome" data-view="welcome" aria-label="RetinaScope — Welcome" title="Welcome">RetinaScope<span>Myopia and DR detection study</span></a>
+    <nav aria-label="Sections">
+      <a href="#dashboard" data-view="dashboard">Dashboard</a>
+      <a href="#analysis" data-view="analysis">Image analysis</a>
+      <a href="#compare" data-view="compare">Model comparison</a>
+      <a href="#results" data-view="results">Research results</a>
+    </nav>
+  </div>
+  <p class="notice" role="note"><strong>Research prototype. Not a medical device.</strong> Not for diagnosis or clinical decisions.</p>
+</header>
+
+<main id="main">
+  <!-- 0. Welcome -->
+  <section id="welcome" class="view welcome" aria-labelledby="h-welcome">
+    <div class="welcome-hero card">
+      <p class="welcome-eyebrow">Research project</p>
+      <h1 id="h-welcome">Welcome to RetinaScope</h1>
+      <p class="welcome-sub">Do diabetic retinopathy models wrongly flag myopic eyes? Explore the evidence and try it yourself.</p>
+      <div class="welcome-actions">
+        <a class="welcome-btn primary" href="#analysis">Start the demo</a>
+        <a class="welcome-btn secondary" href="#results">See the results</a>
+      </div>
+    </div>
+
+    <section class="welcome-stats" id="welcome-stats" aria-labelledby="h-welcome-stats" hidden>
+      <div class="welcome-stats-head">
+        <h2 id="h-welcome-stats">Myopia-associated false alarms (90% sensitivity target)</h2>
+        <p class="muted small" id="welcome-stats-note"></p>
+      </div>
+      <div class="welcome-stat-grid" id="welcome-stat-grid"></div>
+    </section>
+
+    <section class="welcome-section" aria-labelledby="h-welcome-features">
+      <h2 id="h-welcome-features" class="welcome-h2">Explore RetinaScope</h2>
+      <div class="welcome-cards">
+        <a class="welcome-card" href="#analysis">
+          <span class="welcome-card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </span>
+          <h3>Analyse an image</h3>
+          <p>Upload a retinal photo and see a score, cutoff and heatmap.</p>
+        </a>
+        <a class="welcome-card" href="#compare">
+          <span class="welcome-card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="5" height="16" rx="1"/>
+              <rect x="9.5" y="4" width="5" height="16" rx="1"/>
+              <rect x="16" y="4" width="5" height="16" rx="1"/>
+            </svg>
+          </span>
+          <h3>Compare three models</h3>
+          <p>Run the same eye through D1, D3 and D3ctrl side by side.</p>
+        </a>
+        <a class="welcome-card" href="#analysis">
+          <span class="welcome-card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 3v2M12 19v2M3 12h2M19 12h2"/>
+            </svg>
+          </span>
+          <h3>See where the score responds</h3>
+          <p>View activation maps and a plain-language explanation of the response.</p>
+        </a>
+        <a class="welcome-card" href="#results">
+          <span class="welcome-card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+            </svg>
+          </span>
+          <h3>Check the evidence</h3>
+          <p>Review multi-seed false-alarm results at matched sensitivity.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="welcome-section" aria-labelledby="h-welcome-how">
+      <h2 id="h-welcome-how" class="welcome-h2">How it works</h2>
+      <ol class="welcome-how">
+        <li><strong>Upload</strong><span>Choose a retinal photo or pick a sample image.</span></li>
+        <li><strong>Prepare</strong><span>Crop, resize to 512 px and mask to the retina.</span></li>
+        <li><strong>Score</strong><span>Compare the model score against its matched cutoff.</span></li>
+        <li><strong>Explain</strong><span>Inspect activation maps and regional response shares.</span></li>
+      </ol>
+    </section>
+
+    <p class="welcome-note" role="note">This is a student research prototype. Scores are not probabilities and a flag is not a diagnosis.</p>
+  </section>
+
+  <!-- 1. Dashboard -->
+  <section id="dashboard" class="view" aria-labelledby="h-dashboard" hidden>
+    <h1 id="h-dashboard">Does myopia fool a diabetic retinopathy detector?</h1>
+    <p class="lead">Diabetic retinopathy (DR) is eye damage caused by diabetes. Deep learning models can flag it in retinal photographs, but myopic (short-sighted) eyes look different even when healthy. This study measures how often DR models wrongly flag such eyes, and whether more varied training data reduces those false alarms.</p>
+
+    <div class="cols">
+      <div>
+        <h2>Model configurations</h2>
+        <p class="muted" id="backbone-line">Loading model information...</p>
+        <dl class="models" id="model-list"></dl>
+      </div>
+      <div>
+        <h2>Headline false-alarm rates</h2>
+        <p class="muted" id="headline-note">Loading results...</p>
+        <div id="headline-table"></div>
+      </div>
+    </div>
+
+    <h2>How the evaluation works</h2>
+    <ol class="steps">
+      <li><strong>Train</strong> the same network on three different training sets.</li>
+      <li><strong>Test</strong> only on images the models never saw (RFMiD and IDRiD).</li>
+      <li><strong>Match</strong> the models by setting each cut-off to catch the same share of DR cases in IDRiD.</li>
+      <li><strong>Compare</strong> how many DR-free myopia-associated eyes and truly normal eyes each model wrongly flags.</li>
+    </ol>
+
+    <h2>Terms</h2>
+    <dl class="terms">
+      <dt>False-alarm rate</dt><dd>Share of eyes labelled no-DR that the model flags as possible DR.</dd>
+      <dt>Score</dt><dd>A number from 0 to 1. Higher means more DR-like. It is not a probability of disease.</dd>
+      <dt>Threshold</dt><dd>The score above which an image is flagged.</dd>
+      <dt>Myopia-associated</dt><dd>A proxy group from the dataset's myopia label, not a measured refraction.</dd>
+    </dl>
+  </section>
+
+  <!-- 2. Image analysis -->
+  <section id="analysis" class="view" aria-labelledby="h-analysis" hidden>
+    <h1 id="h-analysis">Image analysis</h1>
+    <div class="demo-strip card" id="demo-analysis" hidden></div>
+    <div class="panel-grid">
+      <form class="card uploader" id="form-analysis" novalidate>
+        <h2>1. Choose an image</h2>
+        <label class="drop" tabindex="-1">
+          <input type="file" accept="image/png,image/jpeg" aria-label="Retinal image file">
+          <span class="drop-title">Drop a retinal photograph here, or click to browse</span>
+          <span class="muted">JPG or PNG, up to 25 MB</span>
+          <span class="fname muted"></span>
+        </label>
+        <p class="upmsg error-text" role="alert"></p>
+        <img class="preview" alt="Selected image preview" hidden>
+        <label class="field" for="model-select">Model</label>
+        <select id="model-select" aria-describedby="model-desc"></select>
+        <p class="muted small" id="model-desc"></p>
+        <button type="submit" class="primary" disabled>Analyse image</button>
+        <button type="button" class="secondary clear-btn" hidden>Clear image</button>
+      </form>
+      <div class="card" aria-live="polite">
+        <h2>2. Result</h2>
+        <div id="analysis-out" class="out"><p class="muted">The result will appear here.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Model comparison -->
+  <section id="compare" class="view" aria-labelledby="h-compare" hidden>
+    <h1 id="h-compare">Model comparison</h1>
+    <p class="lead">Run one image through D1, D3 and D3ctrl. Models can disagree on the same image, which is part of what this study examines.</p>
+    <div class="demo-strip card" id="demo-compare" hidden></div>
+    <form class="card uploader inline" id="form-compare" novalidate>
+      <label class="drop" tabindex="-1">
+        <input type="file" accept="image/png,image/jpeg" aria-label="Retinal image file">
+        <span class="drop-title">Drop a retinal photograph here, or click to browse</span>
+        <span class="muted">JPG or PNG, up to 25 MB</span>
+        <span class="fname muted"></span>
+      </label>
+      <div class="side">
+        <img class="preview" alt="Selected image preview" hidden>
+        <p class="upmsg error-text" role="alert"></p>
+        <button type="submit" class="primary" disabled>Compare models</button>
+        <button type="button" class="secondary clear-btn" hidden>Clear image</button>
+      </div>
+    </form>
+    <div id="compare-out" class="out" aria-live="polite"></div>
+  </section>
+
+  <!-- 4. Research results -->
+  <section id="results" class="view" aria-labelledby="h-results" hidden>
+    <h1 id="h-results">Research results</h1>
+    <p class="lead" id="results-def">Loading results...</p>
+    <div id="results-body" hidden>
+      <section class="card plain-words-card" id="results-plain" aria-labelledby="h-results-plain" hidden>
+        <h2 id="h-results-plain">The result in plain words</h2>
+        <div id="results-plain-body"></div>
+      </section>
+      <fieldset class="targets">
+        <legend>DR cases caught in IDRiD (sets each model's cut-off)</legend>
+        <div id="target-buttons" role="radiogroup" aria-label="Sensitivity target"></div>
+      </fieldset>
+      <h2>Summary table</h2>
+      <div id="results-table" class="table-wrap"></div>
+      <section class="card table-guide-card" id="table-guide" aria-labelledby="h-table-guide" hidden>
+        <h2 id="h-table-guide">How to read this table</h2>
+        <div class="table-guide-intro">
+          <p id="table-guide-seeds">Each row is one model. Numbers are averages. The brackets show the best and worst run.</p>
+          <p>Cut-offs were set so each model catches the selected share of real DR cases on a separate dataset (IDRiD).</p>
+          <p>A 'flag' is the model saying 'possible DR'. For eyes labelled DR-negative, a flag is a false alarm.</p>
+        </div>
+        <button type="button" class="secondary table-guide-start" id="table-guide-btn" aria-expanded="false" aria-controls="table-guide-panel">Walk me through it</button>
+        <div class="table-guide-panel" id="table-guide-panel" role="region" aria-labelledby="table-guide-step-heading" aria-live="polite" tabindex="-1" hidden>
+          <div class="table-guide-head">
+            <h3 id="table-guide-step-heading"></h3>
+            <span class="table-guide-count" id="table-guide-count"></span>
+          </div>
+          <p class="table-guide-text" id="table-guide-text"></p>
+          <div class="table-guide-actions">
+            <button type="button" class="secondary table-guide-nav" id="table-guide-back">Back</button>
+            <button type="button" class="primary table-guide-nav" id="table-guide-next">Next</button>
+            <button type="button" class="secondary table-guide-nav" id="table-guide-close">Close</button>
+          </div>
+        </div>
+      </section>
+      <details class="results-details" id="results-details">
+        <summary>Detailed charts and limitations (for reviewers)</summary>
+        <div class="details-body">
+          <h2>False-alarm rates</h2>
+          <p class="chart-legend muted small">Bar = average. Whisker = best to worst run. Dot = one training run.</p>
+          <div class="chart-controls">
+            <span class="axis-label" id="axis-mode-label">Axis:</span>
+            <div class="seg" id="axis-mode-buttons" role="radiogroup" aria-labelledby="axis-mode-label">
+              <button type="button" role="radio" aria-checked="true" data-fit="false">0-100%</button>
+              <button type="button" role="radio" aria-checked="false" data-fit="true">Fit to data</button>
+            </div>
+          </div>
+          <div class="charts">
+            <figure><div id="chart-myopic"></div><figcaption>Myopia-associated eyes without DR</figcaption></figure>
+            <figure><div id="chart-normal"></div><figcaption>Truly normal eyes</figcaption></figure>
+          </div>
+          <p class="muted small">Bars show the mean over seeds, whiskers the minimum to maximum, dots the individual seeds.</p>
+          <h2>Figures</h2>
+          <div id="figure-list" class="figs"></div>
+          <h2>Limits of these results</h2>
+          <ul class="plain">
+            <li>The cut-off is set on IDRiD, so only the RFMiD figures are independent of it.</li>
+            <li>The matched-sensitivity analysis was chosen after earlier threshold methods proved unstable, so it is exploratory.</li>
+            <li>Myopia is a proxy label. Labels were not re-graded.</li>
+            <li>Few training seeds: differences between D3 and D3ctrl should not be read as confirmed.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>A score is not a probability of disease. Heatmaps are illustrative and do not prove how the model reasons. Student research project.</p>
+</footer>
+<script src="/static/app.js"></script>
+<script defer src="/static/bg3d.js"></script>
+</body>
+</html>
