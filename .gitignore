@@ -35,7 +35,6 @@ ODIR-5K/
 Training_Set/
 train_images/
 notebooks/retinascope_v2/static/demo/
-notebooks/02_train_images_provenance.ipynb
 notebooks/01_Dataset_Inspection.ipynb
 notebooks/02_ODIR_Image_Preprocessing.ipynb
 notebooks/06_demo_images.ipynb
